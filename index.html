@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ivory Global | Open in Landour Since 1815 • Patisserie &amp; Roastery</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: {
+                            50: '#FDFBF7',
+                            100: '#F8F4EC',
+                            200: '#EFE8DA',
+                            300: '#E2D7C3',
+                        },
+                        ink: {
+                            900: '#1C1917',
+                            700: '#3D3732',
+                            500: '#6E655D',
+                            400: '#8E847A',
+                        },
+                        bronze: {
+                            400: '#C59B48',
+                            500: '#A67C2E',
+                            600: '#845F1E',
+                        },
+                        sage: '#4D6B53',
+                        crimson: '#99342E'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+            --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        html, body {
+            background-color: #FDFBF7;
+            color: #1C1917;
+            overflow-x: hidden;
+            max-width: 100%;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #F8F4EC; }
+        ::-webkit-scrollbar-thumb { background: #D6C7AE; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #A67C2E; }
+
+        #scroll-progress {
+            transform-origin: left center;
+            transform: scaleX(0);
+            transition: transform 80ms linear;
+        }
+
+        .glass-light {
+            background: rgba(253, 251, 247, 0.88);
+            backdrop-filter: blur(18px) saturate(145%);
+            -webkit-backdrop-filter: blur(18px) saturate(145%);
+            border: 1px solid rgba(166, 124, 46, 0.2);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.93);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(166, 124, 46, 0.16);
+            box-shadow: 0 12px 35px -15px rgba(28, 25, 23, 0.08);
+        }
+
+        .anim-item {
+            opacity: 0;
+            transition: opacity 0.85s var(--ease-lux), transform 0.9s var(--ease-lux);
+            will-change: opacity, transform;
+        }
+        .anim-up { transform: translateY(34px); }
+        .anim-left { transform: translateX(-34px); }
+        .anim-right { transform: translateX(34px); }
+        .anim-scale { transform: scale(0.94) translateY(20px); }
+
+        .anim-item.is-visible {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+        }
+
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-11px) rotate(1.5deg); }
+        }
+        @keyframes slowDrift {
+            0% { transform: scale(1.04) translate3d(0%, 0%, 0); }
+            50% { transform: scale(1.11) translate3d(-1.5%, -1%, 0); }
+            100% { transform: scale(1.04) translate3d(0%, 0%, 0); }
+        }
+        @keyframes shimmerSweep {
+            0% { transform: translateX(-140%) skewX(-18deg); }
+            100% { transform: translateX(240%) skewX(-18deg); }
+        }
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        @keyframes orbitSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes pulseRing {
+            0% { transform: scale(0.95); opacity: 0.75; }
+            70% { transform: scale(1.28); opacity: 0; }
+            100% { transform: scale(1.28); opacity: 0; }
+        }
+        @keyframes auroraShift {
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.45; }
+            50% { transform: translate(24px, -18px) scale(1.12); opacity: 0.7; }
+        }
+        @keyframes badgeBob {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-3px); }
+        }
+
+        .animate-float { animation: gentleFloat 6s ease-in-out infinite; }
+        .animate-hero-drift { animation: slowDrift 26s ease-in-out infinite; }
+        .animate-marquee {
+            display: flex;
+            width: max-content;
+            animation: marqueeScroll 32s linear infinite;
+        }
+        .animate-marquee:hover { animation-play-state: paused; }
+        .animate-orbit { animation: orbitSlow 22s linear infinite; }
+        .animate-pulse-ring { animation: pulseRing 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite; }
+        .animate-aurora { animation: auroraShift 12s ease-in-out infinite; }
+        .animate-bob { animation: badgeBob 3s ease-in-out infinite; }
+
+        .ivory-logo-svg .logo-ring {
+            transition: transform 0.75s var(--ease-lux), stroke 0.35s ease;
+            transform-origin: center;
+        }
+        .ivory-logo-svg .logo-star {
+            transition: transform 0.65s var(--ease-smooth);
+            transform-origin: center;
+        }
+        .group:hover .ivory-logo-svg .logo-ring {
+            transform: rotate(90deg) scale(1.04);
+            stroke: #A67C2E;
+        }
+        .group:hover .ivory-logo-svg .logo-star {
+            transform: rotate(-45deg) scale(1.14);
+        }
+
+        .btn-shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-shimmer::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            width: 45%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+            transform: translateX(-140%) skewX(-18deg);
+        }
+        .btn-shimmer:hover::after {
+            animation: shimmerSweep 0.85s var(--ease-lux);
+        }
+
+        .tilt-card {
+            transform-style: preserve-3d;
+            transition: transform 0.25s ease-out, box-shadow 0.35s var(--ease-lux), border-color 0.35s ease;
+        }
+        .tilt-card:hover {
+            box-shadow: 0 24px 48px -18px rgba(166, 124, 46, 0.24);
+            border-color: rgba(166, 124, 46, 0.45);
+        }
+
+        .img-zoom {
+            transition: transform 0.85s var(--ease-lux);
+        }
+        .group:hover .img-zoom {
+            transform: scale(1.08);
+        }
+
+        /* Smooth Animated Social Media Icons */
+        .social-pill {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(226, 215, 195, 0.22);
+            color: #E2D7C3;
+            transition: transform 0.28s var(--ease-smooth),
+                        background 0.28s ease,
+                        border-color 0.28s ease,
+                        box-shadow 0.28s var(--ease-smooth),
+                        color 0.22s ease;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            cursor: pointer;
+            text-decoration: none;
+            will-change: transform, box-shadow;
+            touch-action: manipulation;
+        }
+        .social-pill .social-icon-svg {
+            width: 20px;
+            height: 20px;
+            transition: transform 0.28s var(--ease-smooth);
+            transform-origin: center;
+            pointer-events: none;
+        }
+        .social-tooltip {
+            position: absolute;
+            bottom: calc(100% + 11px);
+            left: 50%;
+            transform: translateX(-50%) translateY(5px);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            background: #1C1917;
+            color: #FDFBF7;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 5px 11px;
+            border-radius: 7px;
+            border: 1px solid rgba(197, 155, 72, 0.45);
+            white-space: nowrap;
+            transition: opacity 0.22s ease, transform 0.22s var(--ease-smooth), visibility 0.22s;
+            box-shadow: 0 10px 25px -4px rgba(0, 0, 0, 0.6);
+            z-index: 50;
+        }
+        .social-tooltip::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 5px;
+            border-style: solid;
+            border-color: #1C1917 transparent transparent transparent;
+        }
+        .social-pill:hover {
+            transform: translateY(-5px);
+        }
+        .social-pill:hover .social-icon-svg {
+            transform: scale(1.15);
+        }
+        .social-pill:hover .social-tooltip {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+        .social-pill.social-ig:hover {
+            background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+            border-color: rgba(253, 89, 73, 0.85);
+            color: #FFFFFF;
+            box-shadow: 0 14px 28px -5px rgba(214, 36, 159, 0.55);
+        }
+        .social-pill.social-fb:hover {
+            background: #1877F2;
+            border-color: #1877F2;
+            color: #FFFFFF;
+            box-shadow: 0 14px 28px -5px rgba(24, 119, 242, 0.55);
+        }
+        .social-pill.social-x:hover {
+            background: #000000;
+            border-color: #C59B48;
+            color: #FDFBF7;
+            box-shadow: 0 14px 28px -5px rgba(197, 155, 72, 0.45);
+        }
+        .social-pill.social-yt:hover {
+            background: #FF0000;
+            border-color: #FF0000;
+            color: #FFFFFF;
+            box-shadow: 0 14px 28px -5px rgba(255, 0, 0, 0.55);
+        }
+        .social-pill.social-mail:hover {
+            background: #4D6B53;
+            border-color: #A67C2E;
+            color: #FFFFFF;
+            box-shadow: 0 14px 28px -5px rgba(77, 107, 83, 0.55);
+        }
+
+        #toast, #cart-drawer, #recipe-modal {
+            transition: transform 0.4s var(--ease-lux), opacity 0.35s ease;
+        }
+    </style>
+</head>
+<body id="top" class="font-sans antialiased selection:bg-bronze-500 selection:text-ivory-50 relative">
+
+    <!-- Subtle Ambient Orbs -->
+    <div class="fixed -top-24 -left-24 w-80 sm:w-96 h-80 sm:h-96 rounded-full bg-bronze-400/10 blur-3xl pointer-events-none animate-aurora z-0"></div>
+    <div class="fixed bottom-12 -right-24 w-80 sm:w-96 h-80 sm:h-96 rounded-full bg-sage/10 blur-3xl pointer-events-none animate-aurora z-0" style="animation-delay: -5s;"></div>
+
+    <!-- Top Scroll Progress Ribbon -->
+    <div class="fixed top-0 left-0 right-0 h-[3px] z-50 bg-ivory-200/70 pointer-events-none">
+        <div id="scroll-progress" class="h-full w-full bg-gradient-to-r from-bronze-400 via-bronze-500 to-bronze-600"></div>
+    </div>
+
+    <!-- Floating Toast -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 glass-light px-4 sm:px-5 py-3 rounded-full shadow-xl flex items-center gap-3 opacity-0 translate-y-6 pointer-events-none border border-bronze-500/30 max-w-[92vw]">
+        <span class="relative flex h-2.5 w-2.5 shrink-0">
+            <span class="animate-pulse-ring absolute inline-flex h-full w-full rounded-full bg-bronze-500 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-bronze-600"></span>
+        </span>
+        <span id="toast-text" class="text-xs sm:text-sm font-medium text-ink-900 truncate">Updated IVORY Global</span>
+        <button onclick="toggleCart(true)" class="text-xs font-semibold uppercase tracking-wider text-bronze-600 hover:underline ml-1 shrink-0">Open Cart</button>
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav id="navbar" class="fixed top-[3px] w-full z-40 transition-all duration-500 py-3 px-3 sm:px-6 md:px-10">
+        <div class="max-w-7xl mx-auto flex justify-between items-center gap-2">
+            <a href="#" class="flex items-center gap-2 sm:gap-2.5 group shrink-0">
+                <svg class="ivory-logo-svg w-9 h-9 sm:w-11 sm:h-11" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle class="logo-ring" cx="24" cy="24" r="21.5" stroke="#1C1917" stroke-width="1.2" stroke-dasharray="4 3" />
+                    <circle cx="24" cy="24" r="17.5" stroke="#A67C2E" stroke-width="1" fill="#FDFBF7" />
+                    <path class="logo-star" d="M24 10.5L26.4 19.6L35.5 22L26.4 24.4L24 33.5L21.6 24.4L12.5 22L21.6 19.6L24 10.5Z" fill="#A67C2E" fill-opacity="0.18" stroke="#845F1E" stroke-width="1.15" stroke-linejoin="round" />
+                    <circle cx="24" cy="22" r="2.2" fill="#1C1917" />
+                    <path d="M15 36.5H33" stroke="#A67C2E" stroke-width="1.15" stroke-linecap="round" />
+                </svg>
+                <div class="leading-none">
+                    <span class="font-serif text-lg sm:text-2xl tracking-[0.16em] sm:tracking-[0.2em] font-semibold text-ink-900 block">IVORY GLOBAL</span>
+                    <span class="text-[9px] uppercase tracking-[0.2em] text-bronze-600 font-semibold hidden sm:block mt-0.5">Landour Since 1815 • Veg &amp; Non-Veg</span>
+                </div>
+            </a>
+
+            <div class="hidden xl:flex items-center space-x-6 text-xs font-semibold tracking-[0.16em] uppercase text-ink-500">
+                <a href="#about" class="hover:text-ink-900 transition-colors">About</a>
+                <a href="#gallery" class="hover:text-ink-900 transition-colors">5 Countries</a>
+                <a href="#menu" class="hover:text-ink-900 transition-colors">Menu</a>
+                <a href="#reserve" class="hover:text-ink-900 transition-colors">Book Table</a>
+                <a href="#support" class="hover:text-ink-900 transition-colors">Help &amp; Support</a>
+            </div>
+
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <div class="relative">
+                    <select id="region-select" onchange="setRegion(this.value)" aria-label="Select Region and Currency" class="appearance-none glass-light hover:border-bronze-500 text-ink-900 text-[11px] sm:text-xs font-semibold rounded-full pl-2.5 sm:pl-3 pr-6 sm:pr-7 py-2 cursor-pointer outline-none transition-all">
+                        <option value="IN" selected>🇮🇳 India (₹)</option>
+                        <option value="US">🇺🇸 USA ($)</option>
+                        <option value="FR">🇫🇷 France (€)</option>
+                        <option value="UK">🇬🇧 UK (£)</option>
+                        <option value="JP">🇯🇵 Japan (¥)</option>
+                    </select>
+                    <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-bronze-600 pointer-events-none absolute right-2 top-1/2 -translate-y-1/2"></i>
+                </div>
+
+                <button onclick="toggleCart(true)" aria-label="Open Cart and Payment Drawer" class="relative p-2 sm:px-3.5 sm:py-2 rounded-full glass-light hover:border-bronze-500 transition-all flex items-center gap-1.5 group">
+                    <i data-lucide="shopping-bag" class="w-4 h-4 text-ink-900 group-hover:text-bronze-600 transition-colors"></i>
+                    <span class="hidden sm:inline text-xs font-semibold uppercase tracking-wider text-ink-900">Cart</span>
+                    <span id="cart-badge" class="bg-bronze-500 text-ivory-50 text-[11px] font-bold min-w-[20px] h-5 px-1 rounded-full flex items-center justify-center scale-0 transition-transform duration-300">0</span>
+                </button>
+
+                <a href="#reserve" class="hidden md:inline-flex items-center gap-1.5 px-4 py-2 bg-ink-900 hover:bg-bronze-600 text-ivory-50 text-xs font-semibold uppercase tracking-[0.15em] rounded-full transition-colors duration-300 btn-shimmer">
+                    <span>Table</span>
+                </a>
+
+                <button onclick="toggleMobileMenu()" aria-label="Open Navigation Menu" class="xl:hidden p-2 rounded-full glass-light text-ink-900">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MOBILE NAVIGATION DRAWER -->
+    <div id="mobile-menu" class="fixed inset-0 z-50 bg-ivory-50/98 backdrop-blur-2xl flex flex-col justify-center items-center space-y-5 text-center opacity-0 pointer-events-none transition-all duration-400 px-6">
+        <button onclick="toggleMobileMenu()" aria-label="Close Navigation Menu" class="absolute top-6 right-6 p-3 rounded-full border border-ink-900/15 text-ink-900 hover:border-bronze-500">
+            <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+        <span class="font-serif text-bronze-600 tracking-[0.3em] text-xs uppercase font-semibold">✦ IVORY GLOBAL • LANDOUR SINCE 1815 • VEG &amp; NON-VEG</span>
+        <a href="#about" onclick="toggleMobileMenu()" class="font-serif text-3xl text-ink-900 hover:text-bronze-600 transition-colors">About Ivory Global</a>
+        <a href="#gallery" onclick="toggleMobileMenu()" class="font-serif text-3xl text-ink-900 hover:text-bronze-600 transition-colors">5 Countries</a>
+        <a href="#menu" onclick="toggleMobileMenu()" class="font-serif text-3xl text-ink-900 hover:text-bronze-600 transition-colors">Menu</a>
+        <a href="#reserve" onclick="toggleMobileMenu()" class="font-serif text-3xl text-ink-900 hover:text-bronze-600 transition-colors">Book a Table</a>
+        <a href="#support" onclick="toggleMobileMenu()" class="font-serif text-3xl text-ink-900 hover:text-bronze-600 transition-colors">Help &amp; Support</a>
+        <button onclick="toggleMobileMenu(); toggleCart(true);" class="mt-2 px-8 py-3.5 rounded-full bg-bronze-500 text-ivory-50 uppercase tracking-[0.2em] text-xs font-semibold shadow-lg">
+            Open Cart (<span id="mobile-cart-count">0</span>)
+        </button>
+    </div>
+
+    <!-- HERO SECTION -->
+    <header class="relative min-h-[88vh] md:min-h-screen flex items-center justify-center overflow-hidden pt-20 pb-12">
+        <div id="hero-parallax" class="absolute inset-0 z-0 will-change-transform">
+            <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=2000&q=85" alt="Ivory Global Cafe Interior" class="w-full h-full object-cover animate-hero-drift opacity-35">
+            <div class="absolute inset-0 bg-gradient-to-b from-ivory-50/85 via-ivory-50/55 to-ivory-50"></div>
+        </div>
+
+        <div class="hidden lg:flex items-center justify-center absolute top-28 left-12 w-24 h-24 rounded-full border border-bronze-500/20 animate-orbit pointer-events-none">
+            <span class="w-2 h-2 rounded-full bg-bronze-500 -translate-y-12"></span>
+        </div>
+        <div class="hidden lg:block absolute bottom-28 right-16 w-40 h-40 rounded-full bg-bronze-400/15 blur-2xl animate-float pointer-events-none"></div>
+
+        <div class="relative z-10 text-center px-4 sm:px-6 max-w-4xl mx-auto">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-light text-bronze-600 uppercase tracking-[0.2em] sm:tracking-[0.24em] text-[10px] sm:text-[11px] font-semibold mb-6 anim-item anim-up is-visible animate-bob">
+                <span>✦</span>
+                <span>Veg &amp; Non-Veg • Open in Landour Since 1815</span>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-7xl md:text-8xl font-normal text-ink-900 leading-[1.04] tracking-tight mb-6 anim-item anim-up is-visible" style="transition-delay: 120ms;">
+                <span class="italic font-semibold text-bronze-600">Ivory Global</span> — Two Centuries of Warmth &amp; Roast
+            </h1>
+
+            <p class="text-ink-500 text-sm sm:text-lg max-w-2xl mx-auto mb-10 font-normal leading-relaxed anim-item anim-up is-visible" style="transition-delay: 240ms;">
+                Born amidst the deodar mists of Landour in 1815 and carried across five countries—explore veg and non-veg varieties from India, USA, France, UK, and Japan, and reserve your table from 8:00 AM to 11:00 PM.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-3.5 sm:gap-4 justify-center items-center anim-item anim-up is-visible" style="transition-delay: 360ms;">
+                <a href="#menu" class="w-full sm:w-auto px-7 sm:px-8 py-3.5 sm:py-4 rounded-full bg-ink-900 hover:bg-bronze-600 text-ivory-50 font-semibold uppercase tracking-[0.18em] text-xs transition-all duration-300 shadow-lg shadow-ink-900/10 btn-shimmer flex items-center justify-center gap-2">
+                    <span>Explore Menu</span>
+                    <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                </a>
+                <a href="#reserve" class="w-full sm:w-auto px-7 sm:px-8 py-3.5 sm:py-4 rounded-full glass-light hover:border-bronze-500 text-ink-900 font-semibold uppercase tracking-[0.18em] text-xs transition-all duration-300 flex items-center justify-center gap-2">
+                    <i data-lucide="calendar" class="w-4 h-4 text-bronze-600"></i>
+                    <span>Book a Table (8 AM – 11 PM)</span>
+                </a>
+            </div>
+        </div>
+
+        <a href="#about" class="hidden sm:flex absolute bottom-6 left-1/2 -translate-x-1/2 flex-col items-center gap-1.5 text-ink-500 hover:text-bronze-600 transition-colors">
+            <span class="text-[10px] uppercase tracking-[0.28em] font-medium">Heritage</span>
+            <span class="w-[1px] h-8 bg-gradient-to-b from-bronze-500 to-transparent animate-pulse"></span>
+        </a>
+    </header>
+
+    <!-- CONTINUOUS MARQUEE -->
+    <div class="bg-ivory-200/75 border-y border-bronze-500/15 py-3.5 overflow-hidden select-none">
+        <div class="animate-marquee text-xs uppercase tracking-[0.24em] text-ink-700 font-medium">
+            <div class="flex items-center gap-10 px-5">
+                <span>✦ Open in Landour Since 1815</span>
+                <span>✦ Veg &amp; Non-Veg Patisserie &amp; Roastery</span>
+                <span>✦ Open Daily 8:00 AM – 11:00 PM</span>
+                <span>✦ 30-Minute Table Hold After Payment</span>
+                <span>✦ Five Countries • Global Flavours</span>
+                <span>✦ UPI • Card • Net Banking • Wallet</span>
+            </div>
+            <div class="flex items-center gap-10 px-5" aria-hidden="true">
+                <span>✦ Open in Landour Since 1815</span>
+                <span>✦ Veg &amp; Non-Veg Patisserie &amp; Roastery</span>
+                <span>✦ Open Daily 8:00 AM – 11:00 PM</span>
+                <span>✦ 30-Minute Table Hold After Payment</span>
+                <span>✦ Five Countries • Global Flavours</span>
+                <span>✦ UPI • Card • Net Banking • Wallet</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ABOUT IVORY GLOBAL -->
+    <section id="about" class="py-20 md:py-32 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+            <div class="lg:col-span-6 anim-item anim-left">
+                <div class="relative group">
+                    <div class="rounded-2xl overflow-hidden shadow-2xl shadow-ink-900/10 border border-bronze-500/20">
+                        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=85" alt="Ivory Global Coffee Craft" class="w-full h-[360px] sm:h-[500px] object-cover img-zoom">
+                    </div>
+                    <div class="mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:-right-6 max-w-xs glass-card p-5 rounded-xl animate-float">
+                        <p class="font-serif italic text-lg text-ink-900 leading-snug">
+                            "Trends fade with the season; true warmth is kept alive by hands that refuse to hurry."
+                        </p>
+                        <span class="block mt-2 text-[11px] uppercase tracking-[0.2em] text-bronze-600 font-semibold">— Open in Landour Since 1815</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-6 anim-item anim-right">
+                <span class="text-bronze-600 uppercase tracking-[0.28em] text-xs font-semibold">About Ivory Global</span>
+                <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl text-ink-900 mt-3 mb-6 leading-[1.08]">
+                    Open in <span class="italic text-bronze-600">Landour</span> Since <span class="italic text-bronze-600">1815</span>
+                </h2>
+                <p class="text-ink-500 leading-relaxed mb-4 text-sm sm:text-base">
+                    In the quiet mountain ridges of <strong class="text-ink-900 font-semibold">Landour since 1815</strong>, travelers and hill-dwellers gathered over steaming cups as cedar mist rolled past sunlit windows. Today, <strong class="text-ink-900 font-semibold">Ivory Global</strong> carries that exact spirit across five countries with thoughtfully crafted <strong class="text-ink-900 font-semibold">Veg and Non-Veg</strong> selections.
+                </p>
+                <blockquote class="border-l-2 border-bronze-500 pl-4 my-5 italic font-serif text-xl text-ink-900">
+                    "A great cup doesn't just wake you up—it brings you back to yourself."
+                </blockquote>
+                <p class="text-ink-500 leading-relaxed mb-8 text-sm sm:text-base">
+                    Every roast, bistro plate, and patisserie creation is served from 8:00 AM to 11:00 PM with a 30-minute reserved table hold once payment is completed.
+                </p>
+
+                <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-6 border-t border-ink-900/10">
+                    <div class="p-3 sm:p-3.5 rounded-xl bg-ivory-100 border border-bronze-500/15 hover:-translate-y-1 transition-transform">
+                        <span class="font-serif text-2xl sm:text-4xl font-semibold text-ink-900 block counter" data-target="1815">0</span>
+                        <span class="text-[10px] sm:text-[11px] uppercase tracking-wider text-ink-500 font-medium">Landour Legacy</span>
+                    </div>
+                    <div class="p-3 sm:p-3.5 rounded-xl bg-ivory-100 border border-bronze-500/15 hover:-translate-y-1 transition-transform">
+                        <span class="font-serif text-2xl sm:text-4xl font-semibold text-ink-900 block counter" data-target="5">0</span>
+                        <span class="text-[10px] sm:text-[11px] uppercase tracking-wider text-ink-500 font-medium">Countries</span>
+                    </div>
+                    <div class="p-3 sm:p-3.5 rounded-xl bg-ivory-100 border border-bronze-500/15 hover:-translate-y-1 transition-transform">
+                        <span class="font-serif text-2xl sm:text-4xl font-semibold text-bronze-600 block"><span class="counter" data-target="30">0</span>m</span>
+                        <span class="text-[10px] sm:text-[11px] uppercase tracking-wider text-ink-500 font-medium">Table Hold</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5 COUNTRIES BRANCH CAFE PICTURES -->
+    <section id="gallery" class="py-16 sm:py-20 bg-ivory-200/55 border-y border-bronze-500/15 px-4 sm:px-6 md:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12 anim-item anim-up">
+                <div>
+                    <span class="text-bronze-600 uppercase tracking-[0.28em] text-xs font-semibold">Five Countries Branch Cafes</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl text-ink-900 mt-2">Ivory Global Across 5 Countries</h2>
+                </div>
+                <p class="text-ink-500 text-sm max-w-md">Branch cafe atmospheres across India, USA, France, UK, and Japan—offering rich veg and non-veg specialties.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+                <div class="tilt-card glass-card rounded-2xl overflow-hidden group anim-item anim-up" style="transition-delay: 0ms;">
+                    <div class="relative w-full h-48 sm:h-52 bg-ivory-300/60 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=85" alt="Ivory Global branch cafe in Landour India" class="w-full h-full object-cover object-center img-zoom block">
+                        <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-ivory-50/95 text-ink-900 text-[10px] font-bold uppercase tracking-wider shadow-xs">🇮🇳 India</span>
+                    </div>
+                    <div class="p-4">
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-bronze-600">Landour • Since 1815</span>
+                        <h3 class="font-serif text-lg font-semibold text-ink-900 mt-0.5">Himalayan Mist Salon</h3>
+                        <p class="text-xs text-ink-500 mt-1">Cedar tables, hill mist, and signature bakes.</p>
+                    </div>
+                </div>
+
+                <div class="tilt-card glass-card rounded-2xl overflow-hidden group anim-item anim-up" style="transition-delay: 70ms;">
+                    <div class="relative w-full h-48 sm:h-52 bg-ivory-300/60 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85" alt="Ivory Global branch cafe in New York USA" class="w-full h-full object-cover object-center img-zoom block">
+                        <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-ivory-50/95 text-ink-900 text-[10px] font-bold uppercase tracking-wider shadow-xs">🇺🇸 USA</span>
+                    </div>
+                    <div class="p-4">
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-bronze-600">New York</span>
+                        <h3 class="font-serif text-lg font-semibold text-ink-900 mt-0.5">Sunlit Bronze Roastery</h3>
+                        <p class="text-xs text-ink-500 mt-1">Ivory marble counters, tall windows, and roasts.</p>
+                    </div>
+                </div>
+
+                <div class="tilt-card glass-card rounded-2xl overflow-hidden group anim-item anim-up" style="transition-delay: 140ms;">
+                    <div class="relative w-full h-48 sm:h-52 bg-ivory-300/60 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=900&q=85" alt="Ivory Global branch cafe in Paris France" class="w-full h-full object-cover object-center img-zoom block">
+                        <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-ivory-50/95 text-ink-900 text-[10px] font-bold uppercase tracking-wider shadow-xs">🇫🇷 France</span>
+                    </div>
+                    <div class="p-4">
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-bronze-600">Paris</span>
+                        <h3 class="font-serif text-lg font-semibold text-ink-900 mt-0.5">Atelier Viennoiserie</h3>
+                        <p class="text-xs text-ink-500 mt-1">Classic moldings, bistro seating, and patisserie.</p>
+                    </div>
+                </div>
+
+                <div class="tilt-card glass-card rounded-2xl overflow-hidden group anim-item anim-up" style="transition-delay: 210ms;">
+                    <div class="relative w-full h-48 sm:h-52 bg-ivory-300/60 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=85" alt="Ivory Global branch cafe in London UK" class="w-full h-full object-cover object-center img-zoom block">
+                        <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-ivory-50/95 text-ink-900 text-[10px] font-bold uppercase tracking-wider shadow-xs">🇬🇧 UK</span>
+                    </div>
+                    <div class="p-4">
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-bronze-600">London</span>
+                        <h3 class="font-serif text-lg font-semibold text-ink-900 mt-0.5">Oak &amp; Daylight Parlour</h3>
+                        <p class="text-xs text-ink-500 mt-1">Warm oak paneling, daylight tables, and brews.</p>
+                    </div>
+                </div>
+
+                <div class="tilt-card glass-card rounded-2xl overflow-hidden group anim-item anim-up" style="transition-delay: 280ms;">
+                    <div class="relative w-full h-48 sm:h-52 bg-ivory-300/60 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=900&q=85" alt="Ivory Global branch cafe in Tokyo Japan" class="w-full h-full object-cover object-center img-zoom block">
+                        <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-ivory-50/95 text-ink-900 text-[10px] font-bold uppercase tracking-wider shadow-xs">🇯🇵 Japan</span>
+                    </div>
+                    <div class="p-4">
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-bronze-600">Tokyo</span>
+                        <h3 class="font-serif text-lg font-semibold text-ink-900 mt-0.5">Quiet Ritual Tea &amp; Roast</h3>
+                        <p class="text-xs text-ink-500 mt-1">Serene wood counter, precision pours, and bites.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENU SECTION -->
+    <section id="menu" class="py-20 sm:py-24 bg-ivory-100/80 px-4 sm:px-6 md:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-10 anim-item anim-up">
+                <span class="text-bronze-600 uppercase tracking-[0.28em] text-xs font-semibold block mb-2">
+                    India • USA • France • UK • Japan • Veg &amp; Non-Veg
+                </span>
+                <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl text-ink-900 mt-1 mb-3">Menu</h2>
+                <p class="text-ink-500 text-sm sm:text-base">
+                    Diverse <strong class="text-sage font-bold">Veg</strong> and <strong class="text-crimson font-bold">Non-Veg</strong> varieties across five countries with matched dish photography. Numbers scroll smoothly as you browse.
+                </p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-2 mb-4 anim-item anim-up" id="diet-filters">
+                <button onclick="setDietFilter('all')" data-diet="all" class="diet-btn px-4 py-2 rounded-full text-xs uppercase tracking-[0.14em] font-semibold transition-all bg-ink-900 text-ivory-50">All Varieties</button>
+                <button onclick="setDietFilter('veg')" data-diet="veg" class="diet-btn px-4 py-2 rounded-full text-xs uppercase tracking-[0.14em] font-semibold transition-all glass-card text-sage border-sage/30 hover:border-sage">Veg</button>
+                <button onclick="setDietFilter('nonveg')" data-diet="nonveg" class="diet-btn px-4 py-2 rounded-full text-xs uppercase tracking-[0.14em] font-semibold transition-all glass-card text-crimson border-crimson/30 hover:border-crimson">Non-Veg</button>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-1.5 sm:gap-2 mb-10 anim-item anim-up" id="country-filters">
+                <button onclick="setCountryFilter('all')" data-country="all" class="country-btn px-3.5 py-1.5 rounded-full text-[11px] font-semibold transition-all bg-bronze-500 text-ivory-50">All 5 Countries</button>
+                <button onclick="setCountryFilter('IN')" data-country="IN" class="country-btn px-3.5 py-1.5 rounded-full text-[11px] font-semibold transition-all glass-card text-ink-700 hover:border-bronze-500">🇮🇳 India</button>
+                <button onclick="setCountryFilter('US')" data-country="US" class="country-btn px-3.5 py-1.5 rounded-full text-[11px] font-semibold transition-all glass-card text-ink-700 hover:border-bronze-500">🇺🇸 USA</button>
+                <button onclick="setCountryFilter('FR')" data-country="FR" class="country-btn px-3.5 py-1.5 rounded-full text-[11px] font-semibold transition-all glass-card text-ink-700 hover:border-bronze-500">🇫🇷 France</button>
+                <button onclick="setCountryFilter('UK')" data-country="UK" class="country-btn px-3.5 py-1.5 rounded-full text-[11px] font-semibold transition-all glass-card text-ink-700 hover:border-bronze-500">🇬🇧 UK</button>
+                <button onclick="setCountryFilter('JP')" data-country="JP" class="country-btn px-3.5 py-1.5 rounded-full text-[11px] font-semibold transition-all glass-card text-ink-700 hover:border-bronze-500">🇯🇵 Japan</button>
+            </div>
+
+            <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6"></div>
+        </div>
+    </section>
+
+    <!-- BOOK A TABLE SECTION -->
+    <section id="reserve" class="py-20 sm:py-24 px-4 sm:px-6 md:px-12 max-w-6xl mx-auto">
+        <div class="glass-card rounded-3xl p-5 sm:p-10 md:p-14 border border-bronze-500/20 anim-item anim-scale">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+                <div class="lg:col-span-5 flex flex-col justify-between">
+                    <div>
+                        <span class="text-bronze-600 uppercase tracking-[0.28em] text-xs font-semibold">Reservations • 8:00 AM – 11:00 PM</span>
+                        <h2 class="font-serif text-4xl sm:text-5xl text-ink-900 mt-2 mb-4 leading-tight">Book a Table</h2>
+                        <p class="text-ink-500 text-sm leading-relaxed mb-6">
+                            Reserve a salon table between <strong class="text-ink-900">8:00 AM and 11:00 PM</strong>. Choose <strong class="text-sage">Veg</strong> or <strong class="text-crimson">Non-Veg</strong> table preference; once payment is completed, your table is held for <strong class="text-bronze-600">30 minutes</strong>.
+                        </p>
+
+                        <div class="p-4 rounded-2xl bg-ivory-100 border border-bronze-500/20 mb-6 space-y-2.5 text-xs text-ink-700">
+                            <div class="flex justify-between items-center">
+                                <span class="font-semibold text-sage">Veg Table Charge:</span>
+                                <span id="veg-fee-display" class="font-bold text-sage text-sm">₹250</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="font-semibold text-crimson">Non-Veg Table Charge:</span>
+                                <span id="nonveg-fee-display" class="font-bold text-crimson text-sm">₹375</span>
+                            </div>
+                            <div class="flex justify-between items-center pt-1.5 border-t border-ink-900/10">
+                                <span class="font-semibold">Hold After Payment:</span>
+                                <span class="font-bold text-bronze-600">30 Minutes Hold</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="font-semibold">Timings:</span>
+                                <span class="font-bold">8:00 AM – 11:00 PM</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 text-sm text-ink-700 border-t border-ink-900/10 pt-5">
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="mountain" class="w-4 h-4 text-bronze-600 shrink-0"></i>
+                            <span>Heritage Flagship: Landour (Since 1815)</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="globe" class="w-4 h-4 text-bronze-600 shrink-0"></i>
+                            <span>India • USA • France • UK • Japan</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="clock" class="w-4 h-4 text-bronze-600 shrink-0"></i>
+                            <span>Daily Timings: 8:00 AM – 11:00 PM</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7">
+                    <form id="booking-form" onsubmit="handleBooking(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-ink-700 mb-2">Table Dining Preference &amp; Charge</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <button type="button" id="btn-type-veg" onclick="setBookingType('veg')" class="p-3.5 rounded-xl border-2 border-sage bg-sage/10 text-left transition-all">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-xs font-bold uppercase tracking-wider text-sage">Veg Table</span>
+                                        <span id="form-veg-price" class="font-serif text-xl font-bold text-sage">₹250</span>
+                                    </div>
+                                    <p class="text-[11px] text-ink-600 mt-0.5">Vegetarian dining zone • 30-min hold post-pay</p>
+                                </button>
+                                <button type="button" id="btn-type-nonveg" onclick="setBookingType('nonveg')" class="p-3.5 rounded-xl border border-ink-900/15 bg-ivory-50 text-left transition-all hover:border-crimson/50">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-xs font-bold uppercase tracking-wider text-crimson">Non-Veg Table</span>
+                                        <span id="form-nonveg-price" class="font-serif text-xl font-bold text-crimson">₹375</span>
+                                    </div>
+                                    <p class="text-[11px] text-ink-600 mt-0.5">Full veg &amp; non-veg bistro table • 30-min hold post-pay</p>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-ink-700 mb-1.5">Guest Name</label>
+                                <input id="res-name" type="text" required value="Akash" placeholder="Akash / Alok" class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-ink-900/15 focus:border-bronze-500 outline-none text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-ink-700 mb-1.5">Phone or Email</label>
+                                <input id="res-contact" type="text" required value="akash.alok@ivoryglobal.in" placeholder="+91 98XXX XXXXX or email" class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-ink-900/15 focus:border-bronze-500 outline-none text-sm">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-ink-700 mb-1.5">Date</label>
+                                <input id="res-date" type="date" required class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-ink-900/15 focus:border-bronze-500 outline-none text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-ink-700 mb-1.5">Time (8 AM – 11 PM)</label>
+                                <select id="res-time" required class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-ink-900/15 focus:border-bronze-500 outline-none text-sm">
+                                    <option value="08:00 AM">08:00 AM</option>
+                                    <option value="09:30 AM">09:30 AM</option>
+                                    <option value="11:00 AM">11:00 AM</option>
+                                    <option value="12:30 PM">12:30 PM</option>
+                                    <option value="02:00 PM">02:00 PM</option>
+                                    <option value="03:30 PM">03:30 PM</option>
+                                    <option value="05:00 PM" selected>05:00 PM</option>
+                                    <option value="06:30 PM">06:30 PM</option>
+                                    <option value="08:00 PM">08:00 PM</option>
+                                    <option value="09:30 PM">09:30 PM</option>
+                                    <option value="11:00 PM">11:00 PM</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-ink-700 mb-1.5">Guests</label>
+                                <select id="res-guests" class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-ink-900/15 focus:border-bronze-500 outline-none text-sm">
+                                    <option value="2">2 Guests</option>
+                                    <option value="4" selected>4 Guests</option>
+                                    <option value="6">6 Guests</option>
+                                    <option value="8">8 Guests</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-ink-700 mb-1.5">Seating &amp; Dining Notes</label>
+                            <textarea id="res-notes" rows="2" placeholder="Window seating / country cuisine preference (e.g., Akash & Alok)" class="w-full px-4 py-2.5 rounded-xl bg-ivory-50 border border-ink-900/15 focus:border-bronze-500 outline-none text-sm">Window table for Akash &amp; Alok — 8 AM to 11 PM slot.</textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 rounded-xl bg-ink-900 hover:bg-bronze-600 text-ivory-50 text-xs font-semibold uppercase tracking-[0.2em] transition-all btn-shimmer flex items-center justify-center gap-2">
+                            <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                            <span id="book-submit-label">Add Veg Table Pass (₹250) to Cart</span>
+                        </button>
+                    </form>
+
+                    <div id="booking-confirmation" class="hidden mt-5 p-4 rounded-2xl bg-sage/10 border border-sage/30 text-sm text-ink-900">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="font-bold text-sage flex items-center gap-1.5">
+                                <i data-lucide="timer" class="w-4 h-4"></i>
+                                30-Minute Table Hold Status
+                            </span>
+                            <span id="hold-countdown" class="font-mono text-xs font-bold px-2.5 py-1 rounded-full bg-sage text-ivory-50">30:00</span>
+                        </div>
+                        <p id="booking-summary-text" class="mt-1.5 text-xs text-ink-700"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SUPPORT / HELP SECTION -->
+    <section id="support" class="py-16 sm:py-20 bg-ivory-200/50 border-t border-bronze-500/15 px-4 sm:px-6 md:px-12">
+        <div class="max-w-4xl mx-auto glass-card rounded-3xl p-6 sm:p-10 anim-item anim-up">
+            <div class="text-center mb-8">
+                <span class="text-bronze-600 uppercase tracking-[0.28em] text-xs font-semibold">Help &amp; Concierge</span>
+                <h2 class="font-serif text-3xl sm:text-5xl text-ink-900 mt-2">Need Help? Ask Our Concierge</h2>
+                <p class="text-ink-500 text-sm mt-2">Questions about veg &amp; non-veg varieties, table charges (₹250 / ₹375), 30-minute hold, or payment modes? We’re open 8:00 AM – 11:00 PM.</p>
+            </div>
+
+            <form onsubmit="handleSupport(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <input id="sup-name" type="text" required value="Akash" placeholder="Your Name" class="px-4 py-3 rounded-xl bg-ivory-50 border border-ink-900/15 focus:border-bronze-500 outline-none text-sm">
+                <input id="sup-topic" type="text" required value="Table &amp; Menu Inquiry" placeholder="Topic (Booking, Veg/Non-Veg Menu, Payment)" class="px-4 py-3 rounded-xl bg-ivory-50 border border-ink-900/15 focus:border-bronze-500 outline-none text-sm">
+                <textarea id="sup-msg" rows="2" required placeholder="How can we help you today?" class="sm:col-span-2 px-4 py-3 rounded-xl bg-ivory-50 border border-ink-900/15 focus:border-bronze-500 outline-none text-sm">Hi team, Akash and Alok checking on table booking &amp; 30-minute hold after payment.</textarea>
+                <div class="sm:col-span-2 flex justify-end">
+                    <button type="submit" class="w-full sm:w-auto px-7 py-3 rounded-full bg-bronze-500 hover:bg-bronze-600 text-ivory-50 text-xs font-semibold uppercase tracking-[0.18em] transition-colors btn-shimmer">
+                        Send Help Request
+                    </button>
+                </div>
+            </form>
+            <p id="support-status" class="hidden mt-4 text-xs font-semibold text-sage text-right"></p>
+        </div>
+    </section>
+
+    <!-- FOOTER WITH ANIMATED SOCIAL MEDIA ICONS & "MADE BY AKASH & ALOK" -->
+    <footer class="bg-ink-900 text-ivory-200 pt-16 pb-10 px-4 sm:px-6 md:px-12 border-t border-bronze-500/25 relative">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-24 bg-bronze-500/10 blur-3xl pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-ivory-200/15">
+                <div>
+                    <span class="font-serif text-2xl sm:text-3xl tracking-[0.18em] text-ivory-50 font-semibold block">IVORY GLOBAL</span>
+                    <p class="text-xs text-ivory-300/80 mt-1 max-w-lg">Open in Landour Since 1815 • India, USA, France, UK &amp; Japan • 8:00 AM – 11:00 PM</p>
+                </div>
+
+                <div class="flex items-center flex-wrap gap-3.5">
+                    <a href="#top" aria-label="Instagram" class="social-pill social-ig">
+                        <span class="social-tooltip">Instagram</span>
+                        <svg class="social-icon-svg fill-current" viewBox="0 0 24 24">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                        </svg>
+                    </a>
+
+                    <a href="#top" aria-label="Facebook" class="social-pill social-fb">
+                        <span class="social-tooltip">Facebook</span>
+                        <svg class="social-icon-svg fill-current" viewBox="0 0 24 24">
+                            <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/>
+                        </svg>
+                    </a>
+
+                    <a href="#top" aria-label="X / Twitter" class="social-pill social-x">
+                        <span class="social-tooltip">X / Twitter</span>
+                        <svg class="social-icon-svg fill-current" viewBox="0 0 24 24">
+                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                        </svg>
+                    </a>
+
+                    <a href="#top" aria-label="YouTube" class="social-pill social-yt">
+                        <span class="social-tooltip">YouTube</span>
+                        <svg class="social-icon-svg fill-current" viewBox="0 0 24 24">
+                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                        </svg>
+                    </a>
+
+                    <a href="#support" aria-label="Email Concierge" class="social-pill social-mail">
+                        <span class="social-tooltip">Email Concierge</span>
+                        <svg class="social-icon-svg fill-none stroke-current" stroke-width="1.8" viewBox="0 0 24 24">
+                            <rect width="20" height="16" x="2" y="4" rx="2"/>
+                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-ivory-300/85">
+                <p>© <span id="copyright-year">2026</span> IVORY Global. All rights reserved.</p>
+                <div class="inline-flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-bronze-400 animate-ping"></span>
+                    <p class="font-semibold text-bronze-400 tracking-wider uppercase text-[11px]">Made by akash &amp; Alok</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CART DRAWER -->
+    <div id="cart-backdrop" onclick="toggleCart(false)" class="fixed inset-0 z-50 bg-ink-900/40 backdrop-blur-xs opacity-0 pointer-events-none transition-opacity duration-300"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-lg bg-ivory-50 shadow-2xl border-l border-bronze-500/20 flex flex-col translate-x-full">
+        <div class="p-5 sm:p-6 border-b border-ink-900/10 flex items-center justify-between bg-ivory-100/80">
+            <div>
+                <span class="text-[10px] font-bold uppercase tracking-[0.24em] text-bronze-600">Unified Checkout &amp; Cart</span>
+                <h3 class="font-serif text-2xl text-ink-900">Table Pass &amp; Menu Tray</h3>
+            </div>
+            <button onclick="toggleCart(false)" aria-label="Close Cart Drawer" class="p-2.5 rounded-full hover:bg-ivory-200 transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-5 sm:p-6 space-y-6">
+            <div class="rounded-2xl border border-bronze-500/30 bg-white p-4 shadow-xs">
+                <div class="flex items-center justify-between gap-2 pb-3 border-b border-ink-900/10">
+                    <div class="flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-lg bg-bronze-500/15 text-bronze-600 flex items-center justify-center">
+                            <i data-lucide="armchair" class="w-4 h-4"></i>
+                        </span>
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-bronze-600 block">Section 01</span>
+                            <h4 class="font-serif text-xl font-semibold text-ink-900 leading-none">Table Booking Pass</h4>
+                        </div>
+                    </div>
+                    <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-bronze-500/15 text-bronze-600">30-Min Hold</span>
+                </div>
+
+                <div id="cart-table-list" class="mt-3 space-y-2.5">
+                    <p class="text-xs text-ink-500 py-2">No table pass added yet. Book a Veg (₹250) or Non-Veg (₹375) table (8 AM – 11 PM) for a 30-min hold post-payment.</p>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-ink-900/10">
+                    <label class="block text-[10px] font-bold uppercase tracking-widest text-ink-700 mb-2">Table Booking Payment Mode</label>
+                    <div id="table-payment-modes" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                        <button type="button" onclick="selectPaymentMode('table', 'UPI Instant')" data-mode="UPI Instant" class="t-pay-btn py-2 px-2 rounded-lg text-[11px] font-semibold border border-bronze-500 bg-bronze-500 text-ivory-50 transition-all">UPI Instant</button>
+                        <button type="button" onclick="selectPaymentMode('table', 'Credit/Debit Card')" data-mode="Credit/Debit Card" class="t-pay-btn py-2 px-2 rounded-lg text-[11px] font-semibold border border-ink-900/15 bg-ivory-50 text-ink-700 hover:border-bronze-500 transition-all">Card</button>
+                        <button type="button" onclick="selectPaymentMode('table', 'Net Banking')" data-mode="Net Banking" class="t-pay-btn py-2 px-2 rounded-lg text-[11px] font-semibold border border-ink-900/15 bg-ivory-50 text-ink-700 hover:border-bronze-500 transition-all">Net Banking</button>
+                        <button type="button" onclick="selectPaymentMode('table', 'Pay at Salon Hold')" data-mode="Pay at Salon Hold" class="t-pay-btn py-2 px-2 rounded-lg text-[11px] font-semibold border border-ink-900/15 bg-ivory-50 text-ink-700 hover:border-bronze-500 transition-all">Salon Hold</button>
+                    </div>
+                    <p id="table-mode-note" class="text-[11px] text-ink-500 mt-1.5">Selected mode: <strong class="text-ink-900">UPI Instant</strong> • Table held for 30 mins after payment completes.</p>
+                </div>
+            </div>
+
+            <div class="rounded-2xl border border-bronze-500/25 bg-white p-4 shadow-xs">
+                <div class="flex items-center justify-between gap-2 pb-3 border-b border-ink-900/10">
+                    <div class="flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-lg bg-ink-900/10 text-ink-900 flex items-center justify-center">
+                            <i data-lucide="utensils" class="w-4 h-4"></i>
+                        </span>
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-bronze-600 block">Section 02 • Veg &amp; Non-Veg</span>
+                            <h4 class="font-serif text-xl font-semibold text-ink-900 leading-none">Menu Items Order</h4>
+                        </div>
+                    </div>
+                    <span id="menu-items-count-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-ivory-200 text-ink-900">0 Items</span>
+                </div>
+
+                <div id="cart-items-list" class="mt-3 space-y-2.5">
+                    <p class="text-xs text-ink-500 py-2">Your food &amp; coffee tray is empty. Tap <strong>+ Add</strong> on any item in the Menu.</p>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-ink-900/10">
+                    <label class="block text-[10px] font-bold uppercase tracking-widest text-ink-700 mb-2">Menu Items Payment Mode</label>
+                    <div id="item-payment-modes" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                        <button type="button" onclick="selectPaymentMode('item', 'UPI / QR')" data-mode="UPI / QR" class="i-pay-btn py-2 px-2 rounded-lg text-[11px] font-semibold border border-ink-900 bg-ink-900 text-ivory-50 transition-all">UPI / QR</button>
+                        <button type="button" onclick="selectPaymentMode('item', 'Card / Tap')" data-mode="Card / Tap" class="i-pay-btn py-2 px-2 rounded-lg text-[11px] font-semibold border border-ink-900/15 bg-ivory-50 text-ink-700 hover:border-ink-900 transition-all">Card / Tap</button>
+                        <button type="button" onclick="selectPaymentMode('item', 'Digital Wallet')" data-mode="Digital Wallet" class="i-pay-btn py-2 px-2 rounded-lg text-[11px] font-semibold border border-ink-900/15 bg-ivory-50 text-ink-700 hover:border-ink-900 transition-all">Wallet</button>
+                        <button type="button" onclick="selectPaymentMode('item', 'Pay at Table')" data-mode="Pay at Table" class="i-pay-btn py-2 px-2 rounded-lg text-[11px] font-semibold border border-ink-900/15 bg-ivory-50 text-ink-700 hover:border-ink-900 transition-all">Pay at Table</button>
+                    </div>
+                    <p id="item-mode-note" class="text-[11px] text-ink-500 mt-1.5">Selected mode: <strong class="text-ink-900">UPI / QR</strong> • Freshly prepared kitchen &amp; patisserie order.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-5 sm:p-6 bg-ivory-100 border-t border-ink-900/10 space-y-2 text-sm">
+            <div class="flex justify-between text-ink-700">
+                <span>Subtotal (Table + Menu Items)</span>
+                <span id="bill-subtotal" class="font-semibold">₹0</span>
+            </div>
+            <div id="india-gst-row" class="flex justify-between text-bronze-600 font-medium">
+                <span>India GST (5%)</span>
+                <span id="bill-gst">₹0</span>
+            </div>
+            <div class="flex justify-between text-base font-bold text-ink-900 pt-2 border-t border-ink-900/10">
+                <span>Total Payable</span>
+                <span id="bill-total" class="font-serif text-2xl text-bronze-600">₹0</span>
+            </div>
+            <p class="text-[11px] text-sage font-medium">✓ After payment is completed, reserved tables are held for 30 minutes.</p>
+
+            <div class="pt-2 space-y-2">
+                <button onclick="completePayment()" class="w-full py-3.5 rounded-xl bg-ink-900 hover:bg-bronze-600 text-ivory-50 text-xs font-semibold uppercase tracking-[0.2em] transition-colors btn-shimmer">
+                    Complete Payment &amp; Activate 30-Min Hold
+                </button>
+                <button onclick="generatePaymentLink()" class="w-full py-2.5 rounded-xl border border-bronze-500/40 hover:bg-ivory-200 text-ink-900 text-xs font-semibold uppercase tracking-[0.16em] transition-colors">
+                    Generate Shareable Payment Link
+                </button>
+                <p id="payment-link-output" class="hidden text-xs font-mono bg-ivory-200 p-2.5 rounded-lg break-all text-ink-900"></p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- RECIPE / STORY MODAL -->
+    <div id="recipe-modal" onclick="if(event.target === this) closeRecipeModal()" class="fixed inset-0 z-50 bg-ink-900/50 backdrop-blur-xs flex items-center justify-center p-4 opacity-0 pointer-events-none">
+        <div class="glass-card max-w-lg w-full rounded-3xl overflow-hidden shadow-2xl border border-bronze-500/25">
+            <div class="relative h-56 bg-ivory-200">
+                <img id="modal-img" src="" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85';" alt="" class="w-full h-full object-cover">
+                <button onclick="closeRecipeModal()" aria-label="Close Modal" class="absolute top-4 right-4 p-2 rounded-full bg-ivory-50/90 text-ink-900 hover:bg-ivory-50">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+                <span id="modal-diet-badge" class="absolute bottom-3 left-4 px-3 py-1 rounded-full bg-ink-900 text-ivory-50 text-[10px] font-bold uppercase tracking-wider"></span>
+            </div>
+            <div class="p-6 sm:p-7">
+                <div class="flex items-baseline justify-between gap-4">
+                    <h3 id="modal-title" class="font-serif text-3xl font-semibold text-ink-900"></h3>
+                    <span id="modal-price" class="font-serif text-2xl font-bold text-bronze-600"></span>
+                </div>
+                <p id="modal-story" class="text-sm text-ink-500 mt-3 leading-relaxed"></p>
+                <div class="mt-4 p-4 rounded-2xl bg-ivory-100 border border-bronze-500/15">
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-bronze-600 block mb-1">How It’s Made</span>
+                    <p id="modal-process" class="text-xs sm:text-sm text-ink-700 leading-relaxed"></p>
+                </div>
+                <div class="mt-6 flex gap-3">
+                    <button id="modal-add-btn" class="flex-1 py-3.5 rounded-xl bg-ink-900 hover:bg-bronze-600 text-ivory-50 text-xs font-semibold uppercase tracking-[0.18em] transition-colors btn-shimmer">
+                        Add to Cart
+                    </button>
+                    <button onclick="closeRecipeModal()" class="px-5 py-3.5 rounded-xl border border-ink-900/15 text-xs font-semibold uppercase tracking-wider text-ink-700 hover:bg-ivory-200">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        const REGIONS = {
+            IN: { symbol: '₹', rate: 1, vegFee: 250, nonVegFee: 375, gstRate: 0.05, label: 'India' },
+            US: { symbol: '$', rate: 0.012, vegFee: 250, nonVegFee: 375, gstRate: 0, label: 'USA' },
+            FR: { symbol: '€', rate: 0.011, vegFee: 250, nonVegFee: 375, gstRate: 0, label: 'France' },
+            UK: { symbol: '£', rate: 0.0095, vegFee: 250, nonVegFee: 375, gstRate: 0, label: 'UK' },
+            JP: { symbol: '¥', rate: 1.8, vegFee: 250, nonVegFee: 375, gstRate: 0, label: 'Japan' }
+        };
+
+        const FALLBACK_IMG = 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85';
+
+        let currentRegion = 'IN';
+        let bookingType = 'veg';
+        let cart = [];
+        let holdInterval = null;
+        let selectedTablePayMode = 'UPI Instant';
+        let selectedItemPayMode = 'UPI / QR';
+        let activeDiet = 'all';
+        let activeCountry = 'all';
+
+        // Accurate Veg & Non-Veg Dish Photography Mapped Per Item
+        const MENU_ITEMS = [
+            // INDIA
+            { id: 1, menuNo: 1, country: "IN", countryLabel: "🇮🇳 India", diet: "veg", basePrice: 240, name: "Landour Deodar Pour-Over", img: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80", story: "Hill-grown Indian arabica with warm caramel and cedar notes.", process: "Medium-roasted beans are ground fresh and poured slowly at 93°C." },
+            { id: 2, menuNo: 2, country: "IN", countryLabel: "🇮🇳 India", diet: "nonveg", basePrice: 380, name: "Egg & Sour Dough Bread", img: "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=800&q=80", story: "Crisp toasted sourdough bread topped with farm-fresh cooked eggs and herbs.", process: "Artisanal sourdough bread is toasted golden and layered with freshly cooked eggs and seasoning." },
+            { id: 3, menuNo: 3, country: "IN", countryLabel: "🇮🇳 India", diet: "nonveg", basePrice: 460, name: "Smoked Butter Chicken Brioche Melt", img: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=800&q=80", story: "Tandoor-charred chicken folded into rich tomato-butter glaze inside brioche.", process: "Slow-simmered spiced chicken and cheese are tucked into toasted brioche." },
+            { id: 4, menuNo: 4, country: "IN", countryLabel: "🇮🇳 India", diet: "veg", basePrice: 260, name: "Cardamom & Saffron Cortado", img: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=800&q=80", story: "Aromatic green cardamom and saffron paired with bold espresso.", process: "Steamed milk infused with cardamom and saffron meets a double espresso shot." },
+            { id: 5, menuNo: 5, country: "IN", countryLabel: "🇮🇳 India", diet: "nonveg", basePrice: 520, name: "Malabar Pepper Chicken Flatbread", img: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=80", story: "Cracked black pepper chicken with curry leaf aroma on crisp flatbread.", process: "Tender chicken tossed with roasted peppercorns and curry leaves over baked flatbread." },
+
+            // USA
+            { id: 6, menuNo: 6, country: "US", countryLabel: "🇺🇸 USA", diet: "veg", basePrice: 340, name: "Brooklyn Dark Choc & Hazelnut Tart", img: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80", story: "Rich dark chocolate ganache with roasted hazelnut crunch.", process: "Silky chocolate ganache is poured into a crisp shell and topped with roasted nuts." },
+            { id: 7, menuNo: 7, country: "US", countryLabel: "🇺🇸 USA", diet: "nonveg", basePrice: 490, name: "New York Smoked Turkey & Cheddar Melt", img: "https://images.unsplash.com/photo-1521305916504-4a1121188589?auto=format&fit=crop&w=800&q=80", story: "Classic deli-inspired smoked turkey and sharp cheddar on toasted bread.", process: "Sliced smoked turkey and aged cheddar are grilled between buttered bread slices." },
+            { id: 8, menuNo: 8, country: "US", countryLabel: "🇺🇸 USA", diet: "veg", basePrice: 290, name: "Cold Brew Velvet Citrus Tonic", img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=80", story: "Slow-steeped cold brew layered over crisp tonic and orange zest.", process: "18-hour cold coffee concentrate poured gently over chilled tonic water." },
+            { id: 9, menuNo: 9, country: "US", countryLabel: "🇺🇸 USA", diet: "nonveg", basePrice: 540, name: "Honey Glazed Bacon & Waffle Bite", img: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80", story: "Crisp waffle paired with smoky bacon strips and wildflower honey.", process: "Golden waffles are plated with crisp bacon and drizzled with honey." },
+            { id: 10, menuNo: 10, country: "US", countryLabel: "🇺🇸 USA", diet: "nonveg", basePrice: 390, name: "California Avocado & Egg Toast", img: "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=800&q=80", story: "Creamy smashed avocado and cooked egg served over crisp toasted bread.", process: "Fresh avocado and cooked egg are layered over toasted artisan bread with herbs." },
+
+            // FRANCE
+            { id: 11, menuNo: 11, country: "FR", countryLabel: "🇫🇷 France", diet: "veg", basePrice: 250, name: "Parisian Pistachio Rose Choux", img: "https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=800&q=80", story: "Delicate French choux puff filled with roasted pistachio cream.", process: "Light choux pastry shells piped with smooth pistachio creme and rose note." },
+            { id: 12, menuNo: 12, country: "FR", countryLabel: "🇫🇷 France", diet: "nonveg", basePrice: 480, name: "Croque Monsieur Classic Bistro", img: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=800&q=80", story: "French bistro toasted sandwich with savory ham and creamy bechamel.", process: "Layered with ham and gruyere, topped with bechamel, and baked golden." },
+            { id: 13, menuNo: 13, country: "FR", countryLabel: "🇫🇷 France", diet: "veg", basePrice: 320, name: "Almond & Apple Galette", img: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=80", story: "Rustic French galette with spiced apples and almond cream.", process: "Hand-folded pastry filled with sliced apples and baked until crisp." },
+            { id: 14, menuNo: 14, country: "FR", countryLabel: "🇫🇷 France", diet: "nonveg", basePrice: 510, name: "Herb Chicken & Tarragon Tartine", img: "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=800&q=80", story: "Poached French-style herb chicken over toasted country bread.", process: "Shredded herb chicken dressed lightly and served on crisp baguette." },
+            { id: 15, menuNo: 15, country: "FR", countryLabel: "🇫🇷 France", diet: "veg", basePrice: 270, name: "Velvet Cafe au Lait", img: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80", story: "Equal parts dark roast coffee and silky steamed milk.", process: "Brewed coffee combined smoothly with hot textured milk in a wide cup." },
+
+            // UK
+            { id: 16, menuNo: 16, country: "UK", countryLabel: "🇬🇧 UK", diet: "veg", basePrice: 360, name: "Mayfair Lemon Verbena Cheesecake", img: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=800&q=80", story: "Creamy citrus-scented cheesecake over a crisp biscuit crust.", process: "Slow-baked cream cheese filling with bright lemon zest and chilled set." },
+            { id: 17, menuNo: 17, country: "UK", countryLabel: "🇬🇧 UK", diet: "nonveg", basePrice: 530, name: "English Roast Chicken & Herb Pie", img: "https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=800&q=80", story: "Savory roasted chicken with thyme gravy under a flaky pastry lid.", process: "Tender chicken and root herbs simmered and baked under crisp pastry." },
+            { id: 18, menuNo: 18, country: "UK", countryLabel: "🇬🇧 UK", diet: "veg", basePrice: 250, name: "Cinnamon Oat Flat White", img: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80", story: "Smooth micro-foamed oat milk with warm cinnamon spice.", process: "Double espresso poured with velvety oat milk and cinnamon." },
+            { id: 19, menuNo: 19, country: "UK", countryLabel: "🇬🇧 UK", diet: "nonveg", basePrice: 470, name: "Smoked Salmon & Dill Sourdough", img: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=800&q=80", story: "Silky smoked salmon ribbons with lemon cream cheese and fresh dill.", process: "Served over toasted sourdough with cracked pepper and dill sprigs." },
+            { id: 20, menuNo: 20, country: "UK", countryLabel: "🇬🇧 UK", diet: "veg", basePrice: 890, name: "Highland & Salon Tea Spread", img: "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=800&q=80", story: "Classic afternoon tea selection with scones, preserves, and brews.", process: "Warm scones, sweet bites, and brewed tea/coffee served for sharing." },
+
+            // JAPAN
+            { id: 21, menuNo: 21, country: "JP", countryLabel: "🇯🇵 Japan", diet: "veg", basePrice: 310, name: "Kyoto Mint & Matcha Whisk", img: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=800&q=80", story: "Vibrant ceremonial matcha whisked with refreshing garden mint.", process: "Hand-whisked matcha powder over warm or chilled water with mint." },
+            { id: 22, menuNo: 22, country: "JP", countryLabel: "🇯🇵 Japan", diet: "nonveg", basePrice: 550, name: "Tokyo Teriyaki Chicken Sando", img: "https://images.unsplash.com/photo-1521305916504-4a1121188589?auto=format&fit=crop&w=800&q=80", story: "Glazed teriyaki chicken with crisp slaw on soft milk bread.", process: "Pan-glazed savory chicken layered in pillowy toasted shokupan." },
+            { id: 23, menuNo: 23, country: "JP", countryLabel: "🇯🇵 Japan", diet: "veg", basePrice: 330, name: "Berry & Chia Granola Bowl", img: "https://images.unsplash.com/photo-1511690656952-34342bb7c2f2?auto=format&fit=crop&w=800&q=80", story: "Crisp toasted grains and chia seeds topped with berries.", process: "Layered with creamy yogurt, toasted oats, and seasonal berries." },
+            { id: 24, menuNo: 24, country: "JP", countryLabel: "🇯🇵 Japan", diet: "nonveg", basePrice: 590, name: "Seared Tuna & Sesame Rice Bowl", img: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80", story: "Sesame-crusted seared tuna over steamed rice and crisp greens.", process: "Briefly seared tuna sliced and plated with sesame dressing and veggies." },
+            { id: 25, menuNo: 25, country: "JP", countryLabel: "🇯🇵 Japan", diet: "nonveg", basePrice: 1490, name: "Five-Nation Grand Cafe Feast", img: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80", story: "An indulgent multi-course feast bringing together global signatures.", process: "Prepared fresh with artisanal breads, savory plates, brew carafe, and dessert." }
+        ];
+
+        function formatMoney(inrAmount) {
+            const cfg = REGIONS[currentRegion];
+            const converted = Math.round(inrAmount * cfg.rate);
+            return `${cfg.symbol}${converted.toLocaleString()}`;
+        }
+
+        function updateBookingChargeLabels() {
+            const cfg = REGIONS[currentRegion];
+            const vegTxt = formatMoney(cfg.vegFee);
+            const nonVegTxt = formatMoney(cfg.nonVegFee);
+            document.getElementById('veg-fee-display').textContent = vegTxt;
+            document.getElementById('nonveg-fee-display').textContent = nonVegTxt;
+            document.getElementById('form-veg-price').textContent = vegTxt;
+            document.getElementById('form-nonveg-price').textContent = nonVegTxt;
+            document.getElementById('book-submit-label').textContent = bookingType === 'veg'
+                ? `Add Veg Table Pass (${vegTxt}) to Cart`
+                : `Add Non-Veg Table Pass (${nonVegTxt}) to Cart`;
+        }
+
+        function setBookingType(type) {
+            bookingType = type;
+            const vegBtn = document.getElementById('btn-type-veg');
+            const nonVegBtn = document.getElementById('btn-type-nonveg');
+            if (type === 'veg') {
+                vegBtn.className = 'p-3.5 rounded-xl border-2 border-sage bg-sage/10 text-left transition-all';
+                nonVegBtn.className = 'p-3.5 rounded-xl border border-ink-900/15 bg-ivory-50 text-left transition-all hover:border-crimson/50';
+            } else {
+                nonVegBtn.className = 'p-3.5 rounded-xl border-2 border-crimson bg-crimson/10 text-left transition-all';
+                vegBtn.className = 'p-3.5 rounded-xl border border-ink-900/15 bg-ivory-50 text-left transition-all hover:border-sage/50';
+            }
+            updateBookingChargeLabels();
+        }
+
+        function setRegion(code) {
+            currentRegion = code;
+            updateBookingChargeLabels();
+            renderMenu();
+            renderCart();
+            showToast(`Region switched to ${REGIONS[code].label}`);
+        }
+
+        function setDietFilter(diet) {
+            activeDiet = diet;
+            document.querySelectorAll('.diet-btn').forEach(btn => {
+                const selected = btn.dataset.diet === diet;
+                if (btn.dataset.diet === 'all') {
+                    btn.className = selected
+                        ? 'diet-btn px-4 py-2 rounded-full text-xs uppercase tracking-[0.14em] font-semibold transition-all bg-ink-900 text-ivory-50'
+                        : 'diet-btn px-4 py-2 rounded-full text-xs uppercase tracking-[0.14em] font-semibold transition-all glass-card text-ink-700 hover:border-ink-900';
+                } else if (btn.dataset.diet === 'veg') {
+                    btn.className = selected
+                        ? 'diet-btn px-4 py-2 rounded-full text-xs uppercase tracking-[0.14em] font-semibold transition-all bg-sage text-ivory-50'
+                        : 'diet-btn px-4 py-2 rounded-full text-xs uppercase tracking-[0.14em] font-semibold transition-all glass-card text-sage border-sage/30 hover:border-sage';
+                } else {
+                    btn.className = selected
+                        ? 'diet-btn px-4 py-2 rounded-full text-xs uppercase tracking-[0.14em] font-semibold transition-all bg-crimson text-ivory-50'
+                        : 'diet-btn px-4 py-2 rounded-full text-xs uppercase tracking-[0.14em] font-semibold transition-all glass-card text-crimson border-crimson/30 hover:border-crimson';
+                }
+            });
+            renderMenu();
+        }
+
+        function setCountryFilter(country) {
+            activeCountry = country;
+            document.querySelectorAll('.country-btn').forEach(btn => {
+                const selected = btn.dataset.country === country;
+                btn.className = selected
+                    ? 'country-btn px-3.5 py-1.5 rounded-full text-[11px] font-semibold transition-all bg-bronze-500 text-ivory-50'
+                    : 'country-btn px-3.5 py-1.5 rounded-full text-[11px] font-semibold transition-all glass-card text-ink-700 hover:border-bronze-500';
+            });
+            renderMenu();
+        }
+
+        const menuNumberObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                const el = entry.target;
+                if (el.dataset.numAnimated === '1') return;
+                el.dataset.numAnimated = '1';
+                const target = +el.dataset.menuTarget;
+                let curr = 0;
+                const step = Math.max(1, Math.ceil(target / 18));
+                const iv = setInterval(() => {
+                    curr = Math.min(target, curr + step);
+                    el.textContent = `#${String(curr).padStart(2, '0')}`;
+                    if (curr >= target) clearInterval(iv);
+                }, 26);
+            });
+        }, { threshold: 0.25 });
+
+        function renderMenu() {
+            const grid = document.getElementById('menu-grid');
+            const list = MENU_ITEMS.filter(item => {
+                const dietOk = activeDiet === 'all' || item.diet === activeDiet;
+                const countryOk = activeCountry === 'all' || item.country === activeCountry;
+                return dietOk && countryOk;
+            });
+
+            if (list.length === 0) {
+                grid.innerHTML = `<p class="col-span-full text-center text-sm text-ink-500 py-10">No dishes match this filter. Try another country or variety.</p>`;
+                return;
+            }
+
+            grid.innerHTML = list.map((item, idx) => {
+                const dietLabel = item.diet === 'veg' ? 'Veg' : 'Non-Veg';
+                const dietColor = item.diet === 'veg' ? 'text-sage' : 'text-crimson';
+                const dotColor = item.diet === 'veg' ? 'bg-sage' : 'bg-crimson';
+                return `
+                <div class="tilt-card glass-card rounded-2xl overflow-hidden flex flex-col justify-between group anim-item anim-up is-visible" style="transition-delay: ${idx * 20}ms;">
+                    <div>
+                        <div class="relative w-full h-48 bg-ivory-200 overflow-hidden">
+                            <img src="${item.img}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}';" alt="${item.name} (${item.countryLabel} ${dietLabel})" class="w-full h-full object-cover img-zoom block">
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-ivory-50/95 ${dietColor} text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-xs">
+                                <span class="w-1.5 h-1.5 rounded-full ${dotColor}"></span> ${dietLabel}
+                            </span>
+                            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-ink-900/85 text-ivory-50 text-[10px] font-semibold tracking-wider">
+                                ${item.countryLabel}
+                            </span>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="menu-scroll-num font-mono text-xs font-bold text-bronze-600" data-menu-target="${item.menuNo}">#00</span>
+                                <span class="font-serif text-xl font-bold text-bronze-600">${formatMoney(item.basePrice)}</span>
+                            </div>
+                            <h3 class="font-serif text-xl font-semibold text-ink-900 leading-snug">${item.name}</h3>
+                            <p class="text-xs text-ink-500 mt-2 line-clamp-2 leading-relaxed">${item.story}</p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-2 flex items-center gap-2">
+                        <button onclick="openRecipeModal(${item.id})" class="flex-1 py-2.5 px-3 rounded-xl border border-bronze-500/30 hover:border-bronze-500 text-ink-900 text-[11px] font-semibold uppercase tracking-wider transition-colors">
+                            Story &amp; Process
+                        </button>
+                        <button onclick="addToCart({ id: 'menu-${item.id}', type: 'item', name: '${item.name.replace(/'/g, "\\'")}', basePrice: ${item.basePrice}, tag: '${item.countryLabel} • ${dietLabel}' })" class="py-2.5 px-3.5 rounded-xl bg-ink-900 hover:bg-bronze-600 text-ivory-50 text-[11px] font-semibold uppercase tracking-wider transition-colors btn-shimmer">
+                            + Add
+                        </button>
+                    </div>
+                </div>
+            `;
+            }).join('');
+
+            document.querySelectorAll('.menu-scroll-num').forEach(el => menuNumberObserver.observe(el));
+            attachTilt();
+        }
+
+        function openRecipeModal(id) {
+            const item = MENU_ITEMS.find(m => m.id === id);
+            if (!item) return;
+            const imgEl = document.getElementById('modal-img');
+            imgEl.onerror = () => { imgEl.onerror = null; imgEl.src = FALLBACK_IMG; };
+            imgEl.src = item.img;
+            imgEl.alt = item.name;
+            const dietLabel = item.diet === 'veg' ? 'Veg' : 'Non-Veg';
+            document.getElementById('modal-diet-badge').textContent = `${item.countryLabel} • ${dietLabel}`;
+            document.getElementById('modal-title').textContent = item.name;
+            document.getElementById('modal-price').textContent = formatMoney(item.basePrice);
+            document.getElementById('modal-story').textContent = item.story;
+            document.getElementById('modal-process').textContent = item.process;
+            document.getElementById('modal-add-btn').onclick = () => {
+                addToCart({ id: `menu-${item.id}`, type: 'item', name: item.name, basePrice: item.basePrice, tag: `${item.countryLabel} • ${dietLabel}` });
+                closeRecipeModal();
+            };
+            document.getElementById('recipe-modal').classList.remove('opacity-0', 'pointer-events-none');
+        }
+
+        function closeRecipeModal() {
+            document.getElementById('recipe-modal').classList.add('opacity-0', 'pointer-events-none');
+        }
+
+        function addToCart(entry) {
+            const existing = cart.find(c => c.id === entry.id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...entry, qty: 1 });
+            }
+            renderCart();
+            showToast(`Added "${entry.name}"`);
+        }
+
+        function changeQty(id, delta) {
+            const item = cart.find(c => c.id === id);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(c => c.id !== id);
+            }
+            renderCart();
+        }
+
+        function selectPaymentMode(section, mode) {
+            if (section === 'table') {
+                selectedTablePayMode = mode;
+                document.querySelectorAll('.t-pay-btn').forEach(btn => {
+                    const active = btn.dataset.mode === mode;
+                    btn.className = active
+                        ? 't-pay-btn py-2 px-2 rounded-lg text-[11px] font-semibold border border-bronze-500 bg-bronze-500 text-ivory-50 transition-all'
+                        : 't-pay-btn py-2 px-2 rounded-lg text-[11px] font-semibold border border-ink-900/15 bg-ivory-50 text-ink-700 hover:border-bronze-500 transition-all';
+                });
+                document.getElementById('table-mode-note').innerHTML =
+                    `Selected mode: <strong class="text-ink-900">${mode}</strong> • Table held for 30 mins after payment completes.`;
+            } else {
+                selectedItemPayMode = mode;
+                document.querySelectorAll('.i-pay-btn').forEach(btn => {
+                    const active = btn.dataset.mode === mode;
+                    btn.className = active
+                        ? 'i-pay-btn py-2 px-2 rounded-lg text-[11px] font-semibold border border-ink-900 bg-ink-900 text-ivory-50 transition-all'
+                        : 'i-pay-btn py-2 px-2 rounded-lg text-[11px] font-semibold border border-ink-900/15 bg-ivory-50 text-ink-700 hover:border-ink-900 transition-all';
+                });
+                document.getElementById('item-mode-note').innerHTML =
+                    `Selected mode: <strong class="text-ink-900">${mode}</strong> • Freshly prepared kitchen &amp; patisserie order.`;
+            }
+        }
+
+        function renderCart() {
+            const tableContainer = document.getElementById('cart-table-list');
+            const itemsContainer = document.getElementById('cart-items-list');
+            const badge = document.getElementById('cart-badge');
+            const mobileCount = document.getElementById('mobile-cart-count');
+            const menuBadge = document.getElementById('menu-items-count-badge');
+
+            const tableEntries = cart.filter(c => c.type === 'table');
+            const menuEntries = cart.filter(c => c.type === 'item');
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const menuQty = menuEntries.reduce((sum, item) => sum + item.qty, 0);
+
+            mobileCount.textContent = totalQty;
+            menuBadge.textContent = `${menuQty} ${menuQty === 1 ? 'Item' : 'Items'}`;
+
+            if (totalQty > 0) {
+                badge.textContent = totalQty;
+                badge.classList.remove('scale-0');
+                badge.classList.add('scale-100');
+            } else {
+                badge.classList.remove('scale-100');
+                badge.classList.add('scale-0');
+            }
+
+            if (tableEntries.length === 0) {
+                tableContainer.innerHTML = `<p class="text-xs text-ink-500 py-1">No table pass in cart. Use <a href="#reserve" onclick="toggleCart(false)" class="text-bronze-600 font-semibold underline">Book a Table</a> (8 AM – 11 PM) to add a Veg or Non-Veg pass.</p>`;
+            } else {
+                tableContainer.innerHTML = tableEntries.map(item => `
+                    <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-ivory-100 border border-bronze-500/20">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-bronze-600">30-Min Hold Pass • ${selectedTablePayMode}</span>
+                            <h5 class="font-serif text-base font-semibold text-ink-900 leading-tight">${item.name}</h5>
+                            <span class="text-xs font-semibold text-bronze-600">${formatMoney(item.basePrice * item.qty)}</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="changeQty('${item.id}', -1)" class="w-6 h-6 rounded-full border border-ink-900/20 flex items-center justify-center text-xs font-bold hover:border-bronze-500">-</button>
+                            <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+                            <button onclick="changeQty('${item.id}', 1)" class="w-6 h-6 rounded-full border border-ink-900/20 flex items-center justify-center text-xs font-bold hover:border-bronze-500">+</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            if (menuEntries.length === 0) {
+                itemsContainer.innerHTML = `<p class="text-xs text-ink-500 py-1">No menu items added yet. Tap <strong>+ Add</strong> on any item in the Menu.</p>`;
+            } else {
+                itemsContainer.innerHTML = menuEntries.map(item => `
+                    <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-ivory-100 border border-bronze-500/20">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-bronze-600">${item.tag} • ${selectedItemPayMode}</span>
+                            <h5 class="font-serif text-base font-semibold text-ink-900 leading-tight">${item.name}</h5>
+                            <span class="text-xs font-semibold text-ink-900">${formatMoney(item.basePrice * item.qty)}</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="changeQty('${item.id}', -1)" class="w-6 h-6 rounded-full border border-ink-900/20 flex items-center justify-center text-xs font-bold hover:border-bronze-500">-</button>
+                            <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+                            <button onclick="changeQty('${item.id}', 1)" class="w-6 h-6 rounded-full border border-ink-900/20 flex items-center justify-center text-xs font-bold hover:border-bronze-500">+</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const subtotalInr = cart.reduce((sum, item) => sum + item.basePrice * item.qty, 0);
+            const gstRow = document.getElementById('india-gst-row');
+            const gstInr = currentRegion === 'IN' ? Math.round(subtotalInr * 0.05) : 0;
+            const totalInr = subtotalInr + gstInr;
+
+            gstRow.classList.toggle('hidden', currentRegion !== 'IN');
+            document.getElementById('bill-subtotal').textContent = formatMoney(subtotalInr);
+            document.getElementById('bill-gst').textContent = formatMoney(gstInr);
+            document.getElementById('bill-total').textContent = formatMoney(totalInr);
+        }
+
+        function toggleCart(open) {
+            const drawer = document.getElementById('cart-drawer');
+            const backdrop = document.getElementById('cart-backdrop');
+            const shouldOpen = typeof open === 'boolean' ? open : drawer.classList.contains('translate-x-full');
+            if (shouldOpen) {
+                drawer.classList.remove('translate-x-full');
+                backdrop.classList.remove('opacity-0', 'pointer-events-none');
+            } else {
+                drawer.classList.add('translate-x-full');
+                backdrop.classList.add('opacity-0', 'pointer-events-none');
+            }
+        }
+
+        function handleBooking(e) {
+            e.preventDefault();
+            const name = document.getElementById('res-name').value.trim() || 'Akash';
+            const time = document.getElementById('res-time').value;
+            const guests = document.getElementById('res-guests').value;
+            const date = document.getElementById('res-date').value || 'Today';
+            const cfg = REGIONS[currentRegion];
+            const feeInr = bookingType === 'veg' ? cfg.vegFee : cfg.nonVegFee;
+            const typeLabel = bookingType === 'veg' ? 'Veg Table' : 'Non-Veg Table';
+
+            addToCart({
+                id: `table-${bookingType}`,
+                type: 'table',
+                name: `${typeLabel} (${guests} Guests • ${time})`,
+                basePrice: feeInr,
+                tag: 'Reservation Charge • 30-Min Hold'
+            });
+
+            document.getElementById('booking-confirmation').classList.remove('hidden');
+            document.getElementById('booking-summary-text').textContent =
+                `Reserved ${typeLabel} for ${name} (${guests} guests) on ${date} at ${time}. Complete payment in Cart to lock your 30-minute table hold.`;
+            toggleCart(true);
+        }
+
+        function completePayment() {
+            if (cart.length === 0) {
+                showToast('Add a table pass or menu item first');
+                return;
+            }
+            const name = document.getElementById('res-name').value.trim() || 'Akash';
+            const hadTable = cart.some(c => c.type === 'table');
+            cart = [];
+            renderCart();
+            toggleCart(false);
+            if (hadTable) {
+                startThirtyMinuteHold(name);
+                showToast(`Paid via ${selectedTablePayMode}! 30-min table hold active`);
+            } else {
+                showToast(`Paid via ${selectedItemPayMode}! Order confirmed`);
+            }
+        }
+
+        function startThirtyMinuteHold(guestName) {
+            clearInterval(holdInterval);
+            let remainingSeconds = 30 * 60;
+            const conf = document.getElementById('booking-confirmation');
+            const timerEl = document.getElementById('hold-countdown');
+            const summaryEl = document.getElementById('booking-summary-text');
+            conf.classList.remove('hidden');
+            summaryEl.textContent = `Payment completed via ${selectedTablePayMode} for ${guestName}. Table held for 30 minutes.`;
+
+            const tick = () => {
+                const mins = String(Math.floor(remainingSeconds / 60)).padStart(2, '0');
+                const secs = String(remainingSeconds % 60).padStart(2, '0');
+                timerEl.textContent = `${mins}:${secs}`;
+                if (remainingSeconds > 0) remainingSeconds -= 1;
+            };
+            tick();
+            holdInterval = setInterval(tick, 1000);
+        }
+
+        function generatePaymentLink() {
+            const subtotalInr = cart.reduce((sum, item) => sum + item.basePrice * item.qty, 0);
+            const gstInr = currentRegion === 'IN' ? Math.round(subtotalInr * 0.05) : 0;
+            const totalFormatted = formatMoney(subtotalInr + gstInr);
+            const code = Math.random().toString(36).substring(2, 8).toUpperCase();
+            const out = document.getElementById('payment-link-output');
+            out.classList.remove('hidden');
+            out.textContent = `https://pay.ivoryglobal.example/inv/${code}?region=${currentRegion}&tableMode=${encodeURIComponent(selectedTablePayMode)}&itemMode=${encodeURIComponent(selectedItemPayMode)}&amount=${encodeURIComponent(totalFormatted)}&hold=30m`;
+            showToast('Shareable payment link generated');
+        }
+
+        function handleSupport(e) {
+            e.preventDefault();
+            const name = document.getElementById('sup-name').value.trim() || 'Akash';
+            const status = document.getElementById('support-status');
+            status.classList.remove('hidden');
+            status.textContent = `Thank you, ${name}! Our concierge team has received your message and will assist you shortly.`;
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const isClosed = menu.classList.contains('opacity-0');
+            menu.classList.toggle('opacity-0', !isClosed);
+            menu.classList.toggle('pointer-events-none', !isClosed);
+        }
+
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-text').textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-6', 'pointer-events-none');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-6', 'pointer-events-none');
+            }, 3200);
+        }
+
+        window.addEventListener('scroll', () => {
+            const winHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrolled = winHeight > 0 ? window.scrollY / winHeight : 0;
+            document.getElementById('scroll-progress').style.transform = `scaleX(${scrolled})`;
+
+            const nav = document.getElementById('navbar');
+            nav.classList.toggle('glass-light', window.scrollY > 30);
+            nav.classList.toggle('shadow-sm', window.scrollY > 30);
+
+            const hero = document.getElementById('hero-parallax');
+            if (hero) {
+                hero.style.transform = `translateY(${Math.min(window.scrollY * 0.22, 140)}px)`;
+            }
+        }, { passive: true });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    entry.target.querySelectorAll('.counter').forEach(counter => {
+                        if (counter.dataset.done) return;
+                        counter.dataset.done = '1';
+                        const target = +counter.dataset.target;
+                        let current = 0;
+                        const step = Math.max(1, Math.ceil(target / 36));
+                        const timer = setInterval(() => {
+                            current = Math.min(target, current + step);
+                            counter.textContent = current;
+                            if (current >= target) clearInterval(timer);
+                        }, 28);
+                    });
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.anim-item').forEach(el => observer.observe(el));
+
+        function attachTilt() {
+            if (window.matchMedia('(hover: none)').matches) return;
+            document.querySelectorAll('.tilt-card').forEach(card => {
+                card.onmousemove = (e) => {
+                    const r = card.getBoundingClientRect();
+                    const x = (e.clientX - r.left) / r.width - 0.5;
+                    const y = (e.clientY - r.top) / r.height - 0.5;
+                    card.style.transform = `perspective(900px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateY(-3px)`;
+                };
+                card.onmouseleave = () => {
+                    card.style.transform = '';
+                };
+            });
+        }
+
+        const dateInput = document.getElementById('res-date');
+        if (dateInput) {
+            dateInput.valueAsDate = new Date();
+        }
+        updateBookingChargeLabels();
+        renderMenu();
+        renderCart();
+        attachTilt();
+    </script>
+</body>
+</html>
