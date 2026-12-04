@@ -179,29 +179,6 @@ Ivory-Global/
 └── README.md
 ```
 
-## Run locally
-
-No installation or build step is needed.
-
-```bash
-git clone https://github.com/sohamjoshi392007/Ivory-Global.git
-cd Ivory-Global
-```
-
-Then either open `index.html` directly in your browser, or serve it locally:
-
-```bash
-python3 -m http.server 8000
-```
-
-Visit `http://localhost:8000`.
-
-> An internet connection is required because Tailwind, Lucide and Google Fonts load from CDNs.
-
-## Deploy
-
-The site is static, so any static host works. For Netlify, either connect this repository (leave the build command empty and set the publish directory to the repo root) or drag the project folder into the Netlify dashboard.
-
 ## Notes and limitations
 
 - The checkout flow is a front-end demonstration. No real payments are processed and no reservation data is stored on a server.
