@@ -193,7 +193,7 @@ Ivory-Global/
 
 ## Author
 
-Built by [@sohamjoshi392007](https://github.com/sohamjoshi392007).
+Built by [@akashraj1907](https://github.com/sohamjoshi392007).
 
 <br/>
 
